@@ -15,6 +15,8 @@ bun run dev
 bun run build
 ```
 
+The paper at `/paper/` is generated from `PAPER.md`. The publication check also loads private exclusions from the adjacent private checkout or the file named by `CULTUREBENCH_EXCLUSIONS`.
+
 ## Deploy
 
 ```bash

@@ -1,62 +1,15 @@
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 const SITE_ROOT = resolve(import.meta.dir, "..");
 const IGNORE_DIRS = new Set(["node_modules", ".git", ".wrangler", "scripts"]);
 
-const FORBIDDEN_PATTERNS: Array<{ label: string; regex: RegExp }> = [
-  { label: "kendrick", regex: /\bkendrick\b/i },
-  { label: "lamar", regex: /\blamar\b/i },
-  { label: "drake", regex: /\bdrake\b/i },
-  { label: "not like us", regex: /not[\s_-]*like[\s_-]*us/i },
-  { label: "knox", regex: /\bknox\b/i },
-  { label: "charismatic", regex: /charismatic/i },
-  { label: "ovo", regex: /\bovo\b/i },
-  { label: "compton", regex: /\bcompton\b/i },
-  { label: "a-minor", regex: /a[\s_-]*minor/i },
-  { label: "mustard", regex: /\bmustard\b/i },
-  { label: "youtu.be", regex: /youtu\.be/i },
-  { label: "youtube", regex: /youtube/i },
-  { label: "lyrics", regex: /\blyrics?\b/i },
-  { label: "rubric", regex: /\brubrics?\b/i },
-  { label: "diss track", regex: /diss[\s_-]*track/i },
-  { label: "rap breakdown", regex: /rap[\s_-]*breakdown/i },
-  { label: "4-faVA9dx6Q", regex: /4-faVA9dx6Q/i },
-  { label: "qpmicfQuWXk", regex: /qpmicfQuWXk/i },
-  { label: "derozan", regex: /derozan/i },
-  { label: "teezo", regex: /teezo/i },
-  { label: "amberlamps", regex: /amberlamps/i },
-  { label: "chubbs", regex: /chubbs/i },
-  { label: "baka", regex: /\bbaka\b/i },
-  { label: "quavo", regex: /quavo/i },
-  { label: "serena", regex: /serena/i },
-  { label: "stockton", regex: /stockton/i },
-  { label: "pedophil", regex: /pedophil/i },
-  { label: "colonizer", regex: /colonizer/i },
-  { label: "69 god", regex: /69\s*god/i },
-  { label: "cell block", regex: /cell\s*block/i },
-  { label: "pop culture", regex: /pop[\s_-]*culture/i },
-  { label: "hip-hop", regex: /hip[\s_-]*hop/i },
-  { label: "rap", regex: /\brap(per|ping|s)?\b/i },
-  { label: "music", regex: /\bmusic(al)?\b/i },
-  { label: "song", regex: /\bsongs?\b/i },
-  { label: "album", regex: /\balbums?\b/i },
-  { label: "artist", regex: /\bartists?\b/i },
-  { label: "track", regex: /\btracks?\b/i },
-  { label: "eminem", regex: /\beminem\b/i },
-  { label: "alfred", regex: /\balfred'?s?\b/i },
-  { label: "hitchcock", regex: /hitchcock/i },
-  { label: "hi ren", regex: /\bhi[\s_-]*ren\b/i },
-  { label: "stairway", regex: /\bstairway\b/i },
-  { label: "zeppelin", regex: /zeppelin/i },
-  { label: "ETZA8XLtcmo", regex: /ETZA8XLtcmo/i },
-  { label: "gLGhV6NyAc0", regex: /gLGhV6NyAc0/i },
-  { label: "HUCsUZuHlD8", regex: /HUCsUZuHlD8/i },
-  { label: "FNZWghRSwYQ", regex: /FNZWghRSwYQ/i },
-  { label: "rock song", regex: /rock[\s_-]*song/i },
-  { label: "heavy metal", regex: /heavy[\s_-]*metal/i },
-  { label: "guitar", regex: /\bguitar(s|ist)?\b/i },
-];
+const privateList = process.env.CULTUREBENCH_EXCLUSIONS ?? resolve(SITE_ROOT, "../culture-benchmark/runner/publication-exclusions.json");
+const privatePatterns: string[] = existsSync(privateList) ? JSON.parse(readFileSync(privateList, "utf8")) : [];
+const FORBIDDEN_PATTERNS = [
+  ...privatePatterns,
+  "blind/submissions/", "verifications/stage1/", "blind-map\\.json", "matchedQuote", "candidateVerdicts"
+].map((pattern) => ({ label: pattern, regex: new RegExp(pattern, "i") }));
 
 const TEXT_EXTENSIONS = new Set([
   ".ts",
@@ -94,7 +47,7 @@ function main(): void {
 
   const violations: Array<{ file: string; label: string; snippet: string }> = [];
   for (const file of files) {
-  const raw = readFileSync(file, "utf8");
+    const raw = readFileSync(file, "utf8");
     const content = file.endsWith(".js")
       ? raw.replaceAll('case"track":', 'case"t_dom":').replaceAll(',"track",', ',"t_dom",')
       : raw;
@@ -120,7 +73,7 @@ function main(): void {
     process.exit(1);
   }
 
-  console.log(`[check-leaks] PASSED across ${files.length} files (0 forbidden terms).`);
+  console.log(`[check-leaks] Passed across ${files.length} files (${privatePatterns.length} private exclusions loaded).`);
 }
 
 main();

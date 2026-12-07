@@ -4,10 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "bun run scripts/render-paper.ts && vite",
     "typecheck": "tsc -b",
     "check-leaks": "bun run scripts/check-leaks.ts",
-    "build": "bun run check-leaks && tsc -b && vite build && bun run check-leaks"
+    "build": "bun run scripts/render-paper.ts && bun run check-leaks && tsc -b && vite build && bun run check-leaks"
   },
   "dependencies": {
     "lucide-react": "^0.475.0",

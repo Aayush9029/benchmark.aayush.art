@@ -1,12 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { ArrowUpRight, BarChart3, FileText, Layers, ScatterChart } from "lucide-react";
-import paperMarkdown from "../PAPER.md?raw";
 import { CultureBenchMark } from "./assets/brandIcons.ts";
 import { ProviderLogo } from "./assets/modelIcons.tsx";
 import { EffortChart } from "./components/EffortChart.tsx";
 import { FrontierChart } from "./components/FrontierChart.tsx";
 import { LeaderboardChart } from "./components/LeaderboardChart.tsx";
-import { PaperModal } from "./components/PaperModal.tsx";
 import { ResultsTable } from "./components/ResultsTable.tsx";
 import rawResults from "./data/results.json";
 import { EFFORT_LEVELS, effortLabel, sortByScore } from "./lib/format.ts";
@@ -27,21 +25,6 @@ export default function App() {
   const [view, setView] = useState<ViewTab>("leaderboard");
   const [providerFilter, setProviderFilter] = useState("All");
   const [effortFilter, setEffortFilter] = useState<EffortFilter>("all");
-  const [paperOpen, setPaperOpen] = useState(false);
-
-  useEffect(() => {
-    if (!paperOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setPaperOpen(false);
-    };
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = previous;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [paperOpen]);
 
   const providers = useMemo(() => Array.from(new Set(data.models.map((m) => m.provider))), []);
 
@@ -83,14 +66,15 @@ export default function App() {
             <span className="text-[14.5px] font-semibold tracking-tight">CultureBench</span>
             <span className="hidden text-[12px] text-[var(--ink-muted)] sm:inline">benchmark.aayush.art</span>
           </a>
-          <button
-            type="button"
-            onClick={() => setPaperOpen(true)}
+          <a
+            href="/paper/"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[12.5px] font-medium text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]"
           >
             <FileText className="h-3.5 w-3.5" />
             Paper
-          </button>
+          </a>
         </div>
       </header>
 
@@ -211,14 +195,15 @@ export default function App() {
 
         <footer className="mt-14 flex flex-col gap-4 border-t border-[var(--border)] pt-6 text-[12.5px] text-[var(--ink-muted)] sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <button
-              type="button"
-              onClick={() => setPaperOpen(true)}
+            <a
+              href="/paper/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 font-medium text-[var(--ink)] underline decoration-[var(--border)] underline-offset-4 transition-colors hover:decoration-[var(--ink)]"
             >
               <FileText className="h-3.5 w-3.5" />
               Paper
-            </button>
+            </a>
             <FooterLink href="https://github.com/Aayush9029" label="GitHub" />
             <FooterLink href="https://aayush.art" label="aayush.art" />
           </div>
@@ -227,8 +212,6 @@ export default function App() {
           </p>
         </footer>
       </main>
-
-      <PaperModal open={paperOpen} markdown={paperMarkdown} onClose={() => setPaperOpen(false)} />
     </div>
   );
 }
