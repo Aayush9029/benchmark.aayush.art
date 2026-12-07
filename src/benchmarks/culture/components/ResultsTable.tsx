@@ -5,11 +5,19 @@ import { formatCost, formatPointsPerDollar } from "../lib/format.ts";
 import type { PublicModelResult } from "../types.ts";
 import { EffortPill } from "./ModelTooltip.tsx";
 
-type SortKey = "score" | "bestRunScore" | "avgCostUsd" | "scorePerDollar";
+type SortKey =
+  | "score"
+  | "bestRunScore"
+  | "missedRate"
+  | "inventedRefs"
+  | "avgCostUsd"
+  | "scorePerDollar";
 
 const DEFAULT_DESC: Record<SortKey, boolean> = {
   score: true,
   bestRunScore: true,
+  missedRate: false,
+  inventedRefs: false,
   avgCostUsd: false,
   scorePerDollar: true,
 };
@@ -69,7 +77,7 @@ export function ResultsTable({ models }: { models: PublicModelResult[] }) {
         <span className="font-mono-num text-[11px] text-[var(--ink-muted)]">{models.length} shown</span>
       </div>
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[720px] border-collapse text-left text-[13px]">
+        <table className="w-full min-w-[860px] border-collapse text-left text-[13px]">
           <thead>
             <tr className="border-b border-[var(--border)] bg-[var(--bg)] text-[10.5px] font-medium uppercase tracking-wider text-[var(--ink-muted)]">
               <th className="w-12 px-4 py-3">#</th>
@@ -77,6 +85,8 @@ export function ResultsTable({ models }: { models: PublicModelResult[] }) {
               <th className="px-4 py-3">Provider</th>
               {header("score", "Score")}
               {header("bestRunScore", "Peak Run")}
+              {header("missedRate", "Missed")}
+              {header("inventedRefs", "Invented")}
               {header("avgCostUsd", "Cost / Run")}
               {header("scorePerDollar", "Pts / $")}
             </tr>
@@ -103,6 +113,12 @@ export function ResultsTable({ models }: { models: PublicModelResult[] }) {
                   <span className="ml-1.5 text-[11px] text-[var(--ink-muted)]">±{m.stdDev.toFixed(2)}</span>
                 </td>
                 <td className="font-mono-num px-4 py-3 text-right">{m.bestRunScore.toFixed(2)}</td>
+                <td className="font-mono-num px-4 py-3 text-right text-[var(--ink-muted)]">
+                  {m.missedRate.toFixed(1)}%
+                </td>
+                <td className="font-mono-num px-4 py-3 text-right text-[var(--ink-muted)]">
+                  {m.inventedRefs.toFixed(2)}
+                </td>
                 <td className="font-mono-num px-4 py-3 text-right text-[var(--ink-muted)]">
                   {formatCost(m.avgCostUsd)}
                 </td>

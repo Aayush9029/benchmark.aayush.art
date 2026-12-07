@@ -10,10 +10,11 @@
 
 Key facts:
 
-- The leaderboard covers 45 model configurations from 11 providers (expanded from the initial 26 configurations across seven providers) in one private domain.
-- Mean weighted recall was 60.14% on explicit meanings, 39.28% on two-layer meanings, and 30.52% on meanings with three or more layers.
-- Three model judges from different model families score anonymized answers. A second review admits defensible interpretations that the initial reference set did not have.
-- The score is S = R (0.75 + 0.25 P), where R is weighted recall and P is precision of adjudicated claims.
+- The leaderboard covers 45 model configurations from 11 providers on a frozen 142-item Domain 1 reference key (expanded from the original 26 configurations across seven providers with zero score drift).
+- In the first release, frontier weighted recall fell from 60.14% on explicit meanings to 39.28% on two-layer meanings and 30.52% on meanings with three or more layers; across all 45 configurations, cohort mean recall is 48.17%, 27.75%, and 24.88%.
+- Cross-domain evaluations on pre-frozen base keys in Domain 2 (23 configurations) and Domain 3 (22 configurations) show strong alignment between Domains 1 and 3 (Spearman rho = 0.9653, n = 22) and weaker transfer to Domain 2 (rho = 0.6533, n = 23).
+- A 20-triplet matched cueing study across five model families (900 responses, 2,700 blind judge verdicts) finds neutral background facts raise recall by +18.67 percentage points (70.28% to 88.94%) with 0.00% false alarms on literal controls.
+- Three model judges from different model families score anonymized answers using S = R (0.75 + 0.25 P), and results expose missed rate, missed references, invented claims, and precision separately.
 - Test materials and individual answers are private, to keep the test out of future model training data.
 
 Pages:
@@ -21,4 +22,4 @@ Pages:
 - [Leaderboard](https://benchmark.aayush.art/culture/): scores for all model configurations
 - [Paper](https://benchmark.aayush.art/culture/paper/): Reading between the lines, the research report
 - [Paper as Markdown](https://benchmark.aayush.art/culture/paper.md): the same report in plain text
-- [Results](https://benchmark.aayush.art/culture/results.json): configuration-level scores, dispersion, and costs as JSON
+- [Results](https://benchmark.aayush.art/culture/results.json): configuration-level scores, missed/invented error rates, dispersion, and costs as JSON

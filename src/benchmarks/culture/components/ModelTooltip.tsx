@@ -20,9 +20,13 @@ export function ModelDetailCard({ model }: { model: PublicModelResult }) {
       </span>,
     ],
     ["Effort", effortLabel(model.thinkingLevel)],
+    ["Runs", `${model.runsCount}`],
     ["Consensus score", <span className="font-semibold">{model.score.toFixed(2)}</span>],
     ["±1σ spread", `±${model.stdDev.toFixed(2)}`],
     ["Peak run", model.bestRunScore.toFixed(2)],
+    ["Missed weight", `${model.missedRate.toFixed(1)}%`],
+    ["Missed refs / run", `${model.missedRefs.toFixed(1)}`],
+    ["Invented / run", `${model.inventedRefs.toFixed(2)}`],
     ["Avg cost / run", formatCost(model.avgCostUsd)],
     ["Score / $", formatPointsPerDollar(model)],
   ];

@@ -5,6 +5,7 @@ export interface PublicModelResult {
   name: string;
   provider: string;
   thinkingLevel: ThinkingLevel;
+  runsCount: number;
   score: number;
   stdDev: number;
   minScore: number;
@@ -13,6 +14,11 @@ export interface PublicModelResult {
   avgLatencySec: number;
   avgCostUsd: number;
   scorePerDollar: number;
+  weightedRecall: number;
+  missedRate: number;
+  missedRefs: number;
+  inventedRefs: number;
+  precision: number;
 }
 
 export interface PublicResults {
