@@ -21,7 +21,7 @@ export const BENCHMARKS: BenchmarkEntry[] = [
     medium: "Text",
     updatedAt: cultureResults.updatedAt,
     facts: [`${cultureResults.models.length} configurations`, `${cultureProviders} providers`],
-    image: { src: "/culture/card.webp", alt: "CultureBench set as a mosaic sign on a tiled subway station wall" },
+    image: { src: "/culture/card.webp", alt: "An empty New York basketball court after rain, seen through a chain-link fence" },
     paper: { title: "Reading between the lines", source: "papers/culture.md" },
   },
 ];
