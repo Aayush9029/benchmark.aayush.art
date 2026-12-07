@@ -33,7 +33,7 @@ export default function Library() {
           {BENCHMARKS.map((b) => (
             <li
               key={b.slug}
-              className="group relative flex flex-col-reverse gap-5 rounded-3xl border border-[var(--border)] bg-[var(--surface)] transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-[rgba(17,17,16,0.22)] hover:shadow-[0_14px_36px_-18px_rgba(17,17,16,0.35)] active:translate-y-0 active:scale-[0.995] p-3 sm:flex-row sm:items-stretch sm:gap-6"
+              className="group relative flex flex-col-reverse gap-5 rounded-3xl border border-[var(--border)] bg-[var(--surface)] transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-[rgba(17,17,16,0.22)] hover:shadow-[0_14px_36px_-18px_rgba(17,17,16,0.35)] active:translate-y-0 active:scale-[0.995] p-3 sm:flex-row-reverse sm:items-stretch sm:gap-6"
             >
               <div className="flex flex-1 flex-col justify-between gap-8 p-3 sm:p-4">
                 <div>
