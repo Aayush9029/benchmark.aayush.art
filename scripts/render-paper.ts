@@ -6,6 +6,27 @@ const manuscript = readFileSync(resolve(root, "PAPER.md"), "utf8");
 const [title, subtitle, author, ...sections] = manuscript.trim().split(/\n\n/);
 const titleText = title.replace(/^# /, "");
 const subtitleText = subtitle.replace(/^\*|\*$/g, "");
+const fullTitle = `${titleText}: ${subtitleText}`;
+const abstract = manuscript.split("## Abstract")[1].split("\n## ")[0].trim();
+const description = abstract.split(/(?<=\.) /).slice(0, 2).join(" ").replace(/"/g, "&quot;");
+const url = "https://benchmark.aayush.art/paper/";
+const today = new Date().toISOString().slice(0, 10);
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  headline: fullTitle,
+  name: fullTitle,
+  abstract,
+  url,
+  mainEntityOfPage: url,
+  inLanguage: "en",
+  datePublished: "2026-12-06",
+  dateModified: today,
+  author: { "@type": "Person", name: "Aayush Pokharel", url: "https://aayush.art/" },
+  publisher: { "@type": "Organization", name: "CultureBench", url: "https://benchmark.aayush.art/" },
+  isPartOf: { "@type": "WebSite", name: "CultureBench", url: "https://benchmark.aayush.art/" },
+  about: ["cultural intelligence", "language model evaluation", "benchmark"],
+}).replace(/</g, "\\u003c");
 let referenceNumber = 0;
 const body = Bun.markdown.html(sections.join("\n\n"))
   .replace(/<li>/g, () => `<li id="ref-${++referenceNumber}">`)
@@ -18,11 +39,25 @@ writeFileSync(resolve(root, "public/paper/index.html"), `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${titleText} · CultureBench</title>
-<meta name="description" content="${subtitleText}">
-<meta name="citation_title" content="${titleText}: ${subtitleText}">
+<meta name="description" content="${description}">
+<meta name="author" content="Aayush Pokharel">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CultureBench">
+<meta property="og:url" content="${url}">
+<meta property="og:title" content="${fullTitle}">
+<meta property="og:description" content="${description}">
+<meta property="article:author" content="Aayush Pokharel">
+<meta property="article:modified_time" content="${today}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${fullTitle}">
+<meta name="twitter:description" content="${description}">
+<meta name="citation_title" content="${fullTitle}">
 <meta name="citation_author" content="Pokharel, Aayush">
 <meta name="citation_publication_date" content="2026/12">
-<link rel="canonical" href="https://benchmark.aayush.art/paper/">
+<link rel="canonical" href="${url}">
+<link rel="alternate" type="text/markdown" href="/paper.md">
+<script type="application/ld+json">${jsonLd}</script>
 <link rel="stylesheet" href="/paper/paper.css">
 </head>
 <body>
@@ -33,3 +68,9 @@ ${body}
 </article></main>
 </body>
 </html>\n`);
+
+writeFileSync(resolve(root, "public/sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://benchmark.aayush.art/</loc><lastmod>${today}</lastmod></url>
+<url><loc>${url}</loc><lastmod>${today}</lastmod></url>
+</urlset>\n`);
