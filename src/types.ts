@@ -1,4 +1,4 @@
-export type ThinkingLevel = "low" | "medium" | "high";
+export type ThinkingLevel = "low" | "medium" | "high" | "xhigh";
 
 export interface PublicModelResult {
   id: string;
@@ -19,7 +19,7 @@ export interface PublicResults {
   benchmarkVersion: string;
   updatedAt: string;
   judgeMode: "consensus" | "mythos" | "astra" | "neon";
-  trackCount: number;
+  evalCount: number;
   runsPerModel: number;
   models: PublicModelResult[];
 }
