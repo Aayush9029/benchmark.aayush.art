@@ -17,6 +17,13 @@ const PROVIDER_SHADES: Record<string, string[]> = {
   DeepSeek: ["#4F46E5", "#4338CA", "#818CF8"],
   Moonshot: ["#7C3AED", "#6D28D9", "#A78BFA"],
   Qwen: ["#C026D3", "#A21CAF", "#E879F9"],
+  NVIDIA: ["#76B900", "#558700", "#95D126"],
+  Baidu: ["#2932E1", "#1E25B8", "#5B63F0"],
+  Recursive: ["#0D9488", "#0F766E", "#2DD4BF"],
+  Particle: ["#E11D48", "#BE123C", "#FB7185"],
+  Stealth: ["#475569", "#334155", "#94A3B8"],
+  LiquidAI: ["#0284C7", "#0369A1", "#38BDF8"],
+  Local: ["#EA580C", "#C2410C", "#FB923C"],
 };
 
 export function providerColor(provider: string, variant = 0): string {

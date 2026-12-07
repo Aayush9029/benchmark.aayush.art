@@ -7,7 +7,14 @@ export type ModelFamilyKey =
   | "grok"
   | "deepseek"
   | "kimi"
-  | "qwen";
+  | "qwen"
+  | "nvidia"
+  | "baidu"
+  | "recursive"
+  | "particle"
+  | "stealth"
+  | "liquid"
+  | "local";
 
 export type ProviderKey =
   | "OpenAI"
@@ -16,7 +23,14 @@ export type ProviderKey =
   | "xAI"
   | "DeepSeek"
   | "Moonshot"
-  | "Qwen";
+  | "Qwen"
+  | "NVIDIA"
+  | "Baidu"
+  | "Recursive"
+  | "Particle"
+  | "Stealth"
+  | "LiquidAI"
+  | "Local";
 
 interface IconProps {
   className?: string;
@@ -31,6 +45,13 @@ export function getModelFamily(modelName: string): ModelFamilyKey {
   if (lower.includes("deepseek")) return "deepseek";
   if (lower.includes("kimi")) return "kimi";
   if (lower.includes("qwen")) return "qwen";
+  if (lower.includes("nemotron") || lower.includes("nvidia")) return "nvidia";
+  if (lower.includes("ernie") || lower.includes("baidu")) return "baidu";
+  if (lower.includes("flint") || lower.includes("recursive")) return "recursive";
+  if (lower.includes("particle")) return "particle";
+  if (lower.includes("tinsel") || lower.includes("stealth")) return "stealth";
+  if (lower.includes("lfm") || lower.includes("liquid")) return "liquid";
+  if (lower.includes("inkling") || lower.includes("local")) return "local";
   return "gpt";
 }
 
@@ -258,6 +279,79 @@ export function QwenIcon({ className = "", size = 16 }: IconProps) {
   );
 }
 
+export function NvidiaIcon({ className = "", size = 16 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <path
+        d="M10.212 8.976V7.62c.127-.01.256-.017.388-.021 3.596-.117 5.957 3.184 5.957 3.184s-2.548 3.647-5.282 3.647a3.227 3.227 0 01-1.063-.175v-4.109c1.4.174 1.681.812 2.523 2.258l1.873-1.627a4.905 4.905 0 00-3.67-1.846 6.594 6.594 0 00-.729.044m0-4.476v2.025c.13-.01.259-.019.388-.024 5.002-.174 8.261 4.226 8.261 4.226s-3.743 4.69-7.643 4.69c-.338 0-.675-.031-1.007-.092v1.25c.278.038.558.057.838.057 3.629 0 6.253-1.91 8.794-4.169.421.347 2.146 1.193 2.501 1.564-2.416 2.083-8.048 3.763-11.24 3.763-.308 0-.603-.02-.894-.048V19.5H24v-15H10.21zm0 9.756v1.068c-3.356-.616-4.287-4.21-4.287-4.21a7.173 7.173 0 014.287-2.138v1.172h-.005a3.182 3.182 0 00-2.502 1.178s.615 2.276 2.507 2.931m-5.961-3.3c1.436-1.935 3.604-3.148 5.961-3.336V6.523C5.81 6.887 2 10.723 2 10.723s2.158 6.427 8.21 7.015v-1.166C5.77 16 4.25 10.958 4.25 10.958h-.002z"
+        fill="#74B71B"
+      />
+    </svg>
+  );
+}
+
+export function BaiduIcon({ className = "", size = 16 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <path
+        d="M8.859 11.735c1.017-1.71 4.059-3.083 6.202.286 1.579 2.284 4.284 4.397 4.284 4.397s2.027 1.601.73 4.684c-1.24 2.956-5.64 1.607-6.005 1.49l-.024-.009s-1.746-.568-3.776-.112c-2.026.458-3.773.286-3.773.286l-.045-.001c-.328-.01-2.38-.187-3.001-2.968-.675-3.028 2.365-4.687 2.592-4.968.226-.288 1.802-1.37 2.816-3.085zm.986 1.738v2.032h-1.64s-1.64.138-2.213 2.014c-.2 1.252.177 1.99.242 2.148.067.157.596 1.073 1.927 1.342h3.078v-7.514l-1.394-.022zm3.588 2.191l-1.44.024v3.956s.064.985 1.44 1.344h3.541v-5.3h-1.528v3.979h-1.46s-.466-.068-.553-.447v-3.556zM9.82 16.715v3.06H8.58s-.863-.045-1.126-1.049c-.136-.445.02-.959.088-1.16.063-.203.353-.671.951-.85H9.82zm9.525-9.036c2.086 0 2.646 2.06 2.646 2.742 0 .688.284 3.597-2.309 3.655-2.595.057-2.704-1.77-2.704-3.08 0-1.374.277-3.317 2.367-3.317zM4.24 6.08c1.523-.135 2.645 1.55 2.762 2.513.07.625.393 3.486-1.975 4-2.364.515-3.244-2.249-2.984-3.544 0 0 .28-2.797 2.197-2.969zm8.847-1.483c.14-1.31 1.69-3.316 2.931-3.028 1.236.285 2.367 1.944 2.137 3.37-.224 1.428-1.345 3.313-3.095 3.082-1.748-.226-2.143-1.823-1.973-3.424zM9.425 1c1.307 0 2.364 1.519 2.364 3.398 0 1.879-1.057 3.4-2.364 3.4s-2.367-1.521-2.367-3.4C7.058 2.518 8.118 1 9.425 1z"
+        fill="#2932E1"
+      />
+    </svg>
+  );
+}
+
+export function LiquidIcon({ className = "", size = 16 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M12.028 8.546l-.008.005 3.03 5.25a3.94 3.94 0 01.643 2.162c0 .754-.212 1.46-.58 2.062l6.173-1.991L11.63 0 9.304 3.872l2.724 4.674zM6.837 24l4.85-4.053h-.013c-2.219 0-4.017-1.784-4.017-3.984 0-.794.235-1.534.64-2.156l2.865-4.976-2.381-4.087L2 16.034 6.83 24h.007zM13.737 19.382h-.001L8.222 24h8.182l4.148-6.769-6.815 2.151z" fill="#0284C7" />
+    </svg>
+  );
+}
+
+export function RecursiveIcon({ className = "", size = 16 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <polygon points="12,2.5 21.5,19 2.5,19" stroke="#0D9488" strokeWidth="1.9" strokeLinejoin="round" />
+      <polygon points="12,8.5 16.8,16.8 7.2,16.8" stroke="#0D9488" strokeWidth="1.6" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function ParticleIcon({ className = "", size = 16 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <circle cx="12" cy="12" r="3" fill="#E11D48" />
+      <ellipse cx="12" cy="12" rx="9" ry="3.8" stroke="#E11D48" strokeWidth="1.5" transform="rotate(30 12 12)" />
+      <ellipse cx="12" cy="12" rx="9" ry="3.8" stroke="#E11D48" strokeWidth="1.5" transform="rotate(-30 12 12)" />
+    </svg>
+  );
+}
+
+export function StealthIcon({ className = "", size = 16 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <path d="M12 2.5L21 9.5L17.5 20.5H6.5L3 9.5L12 2.5Z" stroke="#475569" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M12 2.5V20.5" stroke="#475569" strokeWidth="1.3" strokeDasharray="2 2" />
+    </svg>
+  );
+}
+
+export function LocalIcon({ className = "", size = 16 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <path
+        d="M8.2 7.5A4.5 4.5 0 0 1 16.5 9c0 3-4.5 3-4.5 6m0 0a4.5 4.5 0 1 0 4.5-4.5"
+        stroke="#EA580C"
+        strokeWidth="2.1"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <rect x="3" y="3" width="18" height="18" rx="4" stroke="#EA580C" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
 /** Distinct model icon (e.g. Claude starburst, Gemini spark, Grok mark, Kimi mark) */
 export function ModelLogo({
   modelName,
@@ -282,6 +376,20 @@ export function ModelLogo({
       return <KimiIcon size={size} className={className} />;
     case "qwen":
       return <QwenIcon size={size} className={className} />;
+    case "nvidia":
+      return <NvidiaIcon size={size} className={className} />;
+    case "baidu":
+      return <BaiduIcon size={size} className={className} />;
+    case "recursive":
+      return <RecursiveIcon size={size} className={className} />;
+    case "particle":
+      return <ParticleIcon size={size} className={className} />;
+    case "stealth":
+      return <StealthIcon size={size} className={className} />;
+    case "liquid":
+      return <LiquidIcon size={size} className={className} />;
+    case "local":
+      return <LocalIcon size={size} className={className} />;
     default:
       return <OpenAiIcon size={size} className={className} />;
   }
@@ -310,6 +418,20 @@ export function ProviderLogo({
       return <MoonshotIcon size={size} className={className} />;
     case "Qwen":
       return <QwenIcon size={size} className={className} />;
+    case "NVIDIA":
+      return <NvidiaIcon size={size} className={className} />;
+    case "Baidu":
+      return <BaiduIcon size={size} className={className} />;
+    case "Recursive":
+      return <RecursiveIcon size={size} className={className} />;
+    case "Particle":
+      return <ParticleIcon size={size} className={className} />;
+    case "Stealth":
+      return <StealthIcon size={size} className={className} />;
+    case "LiquidAI":
+      return <LiquidIcon size={size} className={className} />;
+    case "Local":
+      return <LocalIcon size={size} className={className} />;
     default:
       return <OpenAiIcon size={size} className={className} />;
   }

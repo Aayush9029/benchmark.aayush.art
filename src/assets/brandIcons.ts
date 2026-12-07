@@ -12,7 +12,7 @@ export interface BrandIconSpec {
   renderChildren: () => ReactNode[];
 }
 
-export const DEFAULT_BRAND_ICON_ID: BrandIconId = "concept-3";
+export const DEFAULT_BRAND_ICON_ID: BrandIconId = "concept-4";
 
 export const BRAND_ICONS: BrandIconSpec[] = [
   {
@@ -167,7 +167,7 @@ export function resolveBrandIconId(override?: BrandIconId): BrandIconId {
 
 export function getBrandIcon(id?: BrandIconId): BrandIconSpec {
   const resolved = resolveBrandIconId(id);
-  return BRAND_ICONS.find((b) => b.id === resolved) ?? BRAND_ICONS[2]!;
+  return BRAND_ICONS.find((b) => b.id === resolved) ?? BRAND_ICONS[3]!;
 }
 
 export function CultureBenchMark({

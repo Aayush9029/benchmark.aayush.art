@@ -21,6 +21,11 @@ body {
   font-family: "Instrument Serif", Georgia, serif;
 }
 
+.font-paper {
+  font-family: "Newsreader", Georgia, "Times New Roman", serif;
+  font-optical-sizing: auto;
+}
+
 .font-mono-num {
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   font-variant-numeric: tabular-nums;
@@ -104,5 +109,22 @@ body {
   .cb-pop,
   .cb-draw {
     animation: none;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  html,
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+  }
+  figure,
+  .paper-eq,
+  table {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }

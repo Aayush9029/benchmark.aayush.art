@@ -43,6 +43,19 @@ const FORBIDDEN_PATTERNS: Array<{ label: string; regex: RegExp }> = [
   { label: "album", regex: /\balbums?\b/i },
   { label: "artist", regex: /\bartists?\b/i },
   { label: "track", regex: /\btracks?\b/i },
+  { label: "eminem", regex: /\beminem\b/i },
+  { label: "alfred", regex: /\balfred'?s?\b/i },
+  { label: "hitchcock", regex: /hitchcock/i },
+  { label: "hi ren", regex: /\bhi[\s_-]*ren\b/i },
+  { label: "stairway", regex: /\bstairway\b/i },
+  { label: "zeppelin", regex: /zeppelin/i },
+  { label: "ETZA8XLtcmo", regex: /ETZA8XLtcmo/i },
+  { label: "gLGhV6NyAc0", regex: /gLGhV6NyAc0/i },
+  { label: "HUCsUZuHlD8", regex: /HUCsUZuHlD8/i },
+  { label: "FNZWghRSwYQ", regex: /FNZWghRSwYQ/i },
+  { label: "rock song", regex: /rock[\s_-]*song/i },
+  { label: "heavy metal", regex: /heavy[\s_-]*metal/i },
+  { label: "guitar", regex: /\bguitar(s|ist)?\b/i },
 ];
 
 const TEXT_EXTENSIONS = new Set([

@@ -29,9 +29,7 @@ export function LeaderboardChart({
       <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
         <div>
           <h2 className="text-[15px] font-semibold tracking-tight">Consensus Score</h2>
-          <p className="mt-0.5 text-[12px] text-[var(--ink-muted)]">
-            Mean of {runsPerModel} independent runs per configuration, higher is better
-          </p>
+          <p className="mt-0.5 text-[12px] text-[var(--ink-muted)]">Higher is better</p>
         </div>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-[var(--ink-muted)]">
           {providers.map((p) => (
