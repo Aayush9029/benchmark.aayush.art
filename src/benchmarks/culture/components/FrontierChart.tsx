@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ModelLogo, ProviderLogo } from "../assets/modelIcons.tsx";
+import { ModelLogo, ProviderLogo } from "../../../assets/modelIcons.tsx";
 import {
   effortLabel,
   formatCost,

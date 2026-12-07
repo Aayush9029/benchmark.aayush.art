@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ModelLogo, ProviderLogo } from "../assets/modelIcons.tsx";
+import { ModelLogo, ProviderLogo } from "../../../assets/modelIcons.tsx";
 import {
   EFFORT_LEVELS,
   EFFORT_ORDER,

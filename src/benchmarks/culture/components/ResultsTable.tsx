@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
-import { ModelLogo, ProviderLogo } from "../assets/modelIcons.tsx";
+import { ModelLogo, ProviderLogo } from "../../../assets/modelIcons.tsx";
 import { formatCost, formatPointsPerDollar } from "../lib/format.ts";
 import type { PublicModelResult } from "../types.ts";
 import { EffortPill } from "./ModelTooltip.tsx";

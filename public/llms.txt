@@ -1,6 +1,12 @@
-# CultureBench
+# benchmark.aayush.art
 
-> CultureBench is an independent benchmark for cultural intelligence. It measures how well language models read subtext, allusion, and layered meaning in a closed-book, open-response evaluation. Aayush Pokharel maintains it.
+> A library of independent benchmarks of language models by Aayush Pokharel. Each benchmark has its own results page, and some have a paper.
+
+## Benchmarks
+
+- [CultureBench](https://benchmark.aayush.art/culture/): a benchmark for cultural intelligence. It measures how well language models read subtext, allusion, and layered meaning in a closed-book, open-response evaluation.
+
+## CultureBench
 
 Key facts:
 
@@ -10,9 +16,9 @@ Key facts:
 - The score is S = R (0.75 + 0.25 P), where R is weighted recall and P is precision of adjudicated claims.
 - Test materials and individual answers are private, to keep the test out of future model training data.
 
-## Pages
+Pages:
 
-- [Leaderboard](https://benchmark.aayush.art/): scores for all model configurations
-- [Paper](https://benchmark.aayush.art/paper/): Reading between the lines, the research report
-- [Paper as Markdown](https://benchmark.aayush.art/paper.md): the same report in plain text
-- [Results](https://benchmark.aayush.art/results.json): configuration-level scores, dispersion, and costs as JSON
+- [Leaderboard](https://benchmark.aayush.art/culture/): scores for all model configurations
+- [Paper](https://benchmark.aayush.art/culture/paper/): Reading between the lines, the research report
+- [Paper as Markdown](https://benchmark.aayush.art/culture/paper.md): the same report in plain text
+- [Results](https://benchmark.aayush.art/culture/results.json): configuration-level scores, dispersion, and costs as JSON

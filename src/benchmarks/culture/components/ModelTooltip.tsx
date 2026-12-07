@@ -1,4 +1,4 @@
-import { ModelLogo, ProviderLogo } from "../assets/modelIcons.tsx";
+import { ModelLogo, ProviderLogo } from "../../../assets/modelIcons.tsx";
 import { effortLabel, formatCost, formatPointsPerDollar } from "../lib/format.ts";
 import type { PublicModelResult } from "../types.ts";
 

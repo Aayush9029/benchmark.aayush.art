@@ -3,20 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CultureBench: A benchmark for cultural intelligence</title>
-    <meta name="description" content="CultureBench is an independent benchmark for cultural intelligence. It measures how well language models read subtext, allusion, and layered meaning, and ranks 26 model configurations from seven providers." />
+    <title>Benchmarks by Aayush Pokharel</title>
+    <meta name="description" content="Independent benchmarks of language models by Aayush Pokharel. Each benchmark has its own results, and some have a paper. First: CultureBench, a benchmark for cultural intelligence." />
     <meta name="author" content="Aayush Pokharel" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <link rel="canonical" href="https://benchmark.aayush.art/" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="CultureBench" />
+    <meta property="og:site_name" content="benchmark.aayush.art" />
     <meta property="og:url" content="https://benchmark.aayush.art/" />
-    <meta property="og:title" content="CultureBench: A benchmark for cultural intelligence" />
-    <meta property="og:description" content="CultureBench is an independent benchmark for cultural intelligence. It measures how well language models read subtext, allusion, and layered meaning, and ranks 26 model configurations from seven providers." />
+    <meta property="og:title" content="Benchmarks by Aayush Pokharel" />
+    <meta property="og:description" content="Independent benchmarks of language models by Aayush Pokharel. Each benchmark has its own results, and some have a paper. First: CultureBench, a benchmark for cultural intelligence." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="CultureBench: A benchmark for cultural intelligence" />
-    <meta name="twitter:description" content="CultureBench is an independent benchmark for cultural intelligence. It measures how well language models read subtext, allusion, and layered meaning, and ranks 26 model configurations from seven providers." />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://benchmark.aayush.art/#website","url":"https://benchmark.aayush.art/","name":"CultureBench","description":"CultureBench is an independent benchmark for cultural intelligence. It measures how well language models read subtext, allusion, and layered meaning, and ranks 26 model configurations from seven providers.","inLanguage":"en","publisher":{"@id":"https://benchmark.aayush.art/#author"}},{"@type":"Person","@id":"https://benchmark.aayush.art/#author","name":"Aayush Pokharel","url":"https://aayush.art/"},{"@type":"Dataset","@id":"https://benchmark.aayush.art/#dataset","name":"CultureBench leaderboard results","description":"Configuration-level scores, observed dispersion, and costs for language models evaluated on CultureBench, a closed-book, open-response benchmark of cultural inference. Test materials are private.","url":"https://benchmark.aayush.art/","creator":{"@id":"https://benchmark.aayush.art/#author"},"keywords":["cultural intelligence","LLM benchmark","language model evaluation","subtext","cultural inference","AI leaderboard"],"isAccessibleForFree":true,"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://benchmark.aayush.art/results.json"}],"citation":"https://benchmark.aayush.art/paper/"}]}</script>
+    <meta name="twitter:title" content="Benchmarks by Aayush Pokharel" />
+    <meta name="twitter:description" content="Independent benchmarks of language models by Aayush Pokharel. Each benchmark has its own results, and some have a paper. First: CultureBench, a benchmark for cultural intelligence." />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://benchmark.aayush.art/#author","name":"Aayush Pokharel","url":"https://aayush.art/"},{"@type":"WebSite","@id":"https://benchmark.aayush.art/#website","url":"https://benchmark.aayush.art/","name":"benchmark.aayush.art","description":"Independent benchmarks of language models by Aayush Pokharel. Each benchmark has its own results, and some have a paper. First: CultureBench, a benchmark for cultural intelligence.","inLanguage":"en","publisher":{"@id":"https://benchmark.aayush.art/#author"}},{"@type":"DataCatalog","@id":"https://benchmark.aayush.art/#catalog","name":"benchmark.aayush.art","url":"https://benchmark.aayush.art/","description":"Independent benchmarks of language models by Aayush Pokharel. Each benchmark has its own results, and some have a paper. First: CultureBench, a benchmark for cultural intelligence.","creator":{"@id":"https://benchmark.aayush.art/#author"},"dataset":[{"@id":"https://benchmark.aayush.art/culture/#dataset","@type":"Dataset","name":"CultureBench leaderboard results","description":"CultureBench is an independent benchmark for cultural intelligence. It measures how well language models read subtext, allusion, and layered meaning, and ranks 26 model configurations from seven providers.","url":"https://benchmark.aayush.art/culture/"}]}]}</script>
     <meta name="theme-color" content="#faf9f6" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Crect width='32' height='32' rx='7' fill='%23faf9f6'/%3E%3Cpolygon points='17,3 29,15 17,15' fill='%23111110'/%3E%3Cpolygon points='29,17 17,29 17,17' fill='%23111110' opacity='0.55'/%3E%3Cpolygon points='15,29 3,17 15,17' fill='%23111110' opacity='0.22'/%3E%3Cpolygon points='3,15 15,3 15,15' fill='%23111110' opacity='0.55'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -29,10 +29,11 @@
   <body>
     <div id="root">
       <main>
-        <h1>CultureBench: A benchmark for cultural intelligence</h1>
-        <p>CultureBench is an independent benchmark that measures how well language models read cultural meaning: subtext, allusion, and layered meaning. Models answer closed-book, in open responses. Three model judges from different families score anonymized answers.</p>
-        <p>In the first release, models recovered 60.14% of explicit meanings and 30.52% of meanings with three or more layers. The leaderboard ranks 26 configurations from seven providers. Test materials stay private so that future models cannot learn the test.</p>
-        <p><a href="/paper/">Read the paper</a> · <a href="/results.json">Download the results (JSON)</a></p>
+        <h1>Benchmarks</h1>
+        <p>Independent evaluations of language models by Aayush Pokharel. Each benchmark has its own results.</p>
+        <ul>
+          <li><a href="/culture/">CultureBench</a>: cultural intelligence. How well language models read subtext, allusion, and layered meaning. <a href="/culture/paper/">Paper</a></li>
+        </ul>
       </main>
     </div>
     <script type="module" src="/src/main.tsx"></script>

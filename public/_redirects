@@ -1,0 +1,5 @@
+/paper /culture/paper/ 301
+/paper/ /culture/paper/ 301
+/paper/* /culture/paper/:splat 301
+/paper.md /culture/paper.md 301
+/results.json /culture/results.json 301

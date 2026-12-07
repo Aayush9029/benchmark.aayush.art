@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ModelLogo } from "../assets/modelIcons.tsx";
+import { ModelLogo } from "../../../assets/modelIcons.tsx";
 import { effortShort, providerColor } from "../lib/format.ts";
 import type { PublicModelResult } from "../types.ts";
 import { ModelDetailCard } from "./ModelTooltip.tsx";

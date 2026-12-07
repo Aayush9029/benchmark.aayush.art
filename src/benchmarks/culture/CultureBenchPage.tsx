@@ -1,12 +1,12 @@
 import { useMemo, useState } from "react";
 import { ArrowUpRight, BarChart3, FileText, Layers, ScatterChart } from "lucide-react";
-import { CultureBenchMark } from "./assets/brandIcons.ts";
-import { ProviderLogo } from "./assets/modelIcons.tsx";
+import { CultureBenchMark } from "../../assets/brandIcons.ts";
+import { ProviderLogo } from "../../assets/modelIcons.tsx";
 import { EffortChart } from "./components/EffortChart.tsx";
 import { FrontierChart } from "./components/FrontierChart.tsx";
 import { LeaderboardChart } from "./components/LeaderboardChart.tsx";
 import { ResultsTable } from "./components/ResultsTable.tsx";
-import rawResults from "./data/results.json";
+import rawResults from "./results.json";
 import { EFFORT_LEVELS, effortLabel, sortByScore } from "./lib/format.ts";
 import type { PublicResults, ThinkingLevel } from "./types.ts";
 
@@ -21,7 +21,7 @@ const TABS: Array<{ id: ViewTab; label: string; icon: typeof BarChart3 }> = [
   { id: "frontier", label: "Score vs. Cost", icon: ScatterChart },
 ];
 
-export default function App() {
+export default function CultureBenchPage() {
   const [view, setView] = useState<ViewTab>("leaderboard");
   const [providerFilter, setProviderFilter] = useState("All");
   const [effortFilter, setEffortFilter] = useState<EffortFilter>("all");
@@ -61,13 +61,20 @@ export default function App() {
     <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
       <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5">
-          <a href="/" className="flex items-center gap-2.5">
-            <CultureBenchMark size={24} className="text-[var(--ink)]" />
-            <span className="text-[14.5px] font-semibold tracking-tight">CultureBench</span>
-            <span className="hidden text-[12px] text-[var(--ink-muted)] sm:inline">benchmark.aayush.art</span>
-          </a>
+          <div className="flex items-center gap-2.5">
+            <a href="/culture/" className="flex items-center gap-2.5">
+              <CultureBenchMark size={24} className="text-[var(--ink)]" />
+              <span className="text-[14.5px] font-semibold tracking-tight">CultureBench</span>
+            </a>
+            <a
+              href="/"
+              className="hidden text-[12px] text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)] sm:inline"
+            >
+              benchmark.aayush.art
+            </a>
+          </div>
           <a
-            href="/paper/"
+            href="/culture/paper/"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[12.5px] font-medium text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]"
@@ -196,13 +203,16 @@ export default function App() {
         <footer className="mt-14 flex flex-col gap-4 border-t border-[var(--border)] pt-6 text-[12.5px] text-[var(--ink-muted)] sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <a
-              href="/paper/"
+              href="/culture/paper/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 font-medium text-[var(--ink)] underline decoration-[var(--border)] underline-offset-4 transition-colors hover:decoration-[var(--ink)]"
             >
               <FileText className="h-3.5 w-3.5" />
               Paper
+            </a>
+            <a href="/" className="transition-colors hover:text-[var(--ink)]">
+              All benchmarks
             </a>
             <FooterLink href="https://github.com/Aayush9029" label="GitHub" />
             <FooterLink href="https://aayush.art" label="aayush.art" />
