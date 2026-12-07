@@ -89,7 +89,7 @@ Supplying a neutral background fact raised recall by +18.67 percentage points ov
 
 ## 6. Limits and future work
 
-**Limits.** First, Domain 2 and Domain 3 are scored only against their pre-frozen base keys and await full candidate expansion; the fourth prepared domain remains ungraded. Second, judge panels in both full-passage and cueing evaluations are themselves language models drawn from three frontier families, so overlap between candidate and judge families cannot be ruled out where open-response phrasing biases arise [4]. Third, isolated passages strip out delivery, prosody, and broader cultural context that real readers rely on, and prior exposure of closed-weights models to underlying cultural material cannot be quantified without training data access.
+**Limits.** First, Domain 2 and Domain 3 are scored only against their pre-frozen base keys and await full candidate expansion; the fourth prepared domain remains ungraded. Second, judge panels in both full-passage and cueing evaluations are themselves language models drawn from three frontier families, so overlap between candidate and judge families cannot be ruled out where open-response phrasing biases arise [4]. Third, isolated passages strip out the broader context that real readers rely on, and prior exposure of closed-weights models to underlying cultural material cannot be quantified without training data access.
 
 **Future work.** The remaining validation step is independent human adjudication of disputed interpretations, alongside expanding and freezing keys across additional cultural traditions in future releases.
 
