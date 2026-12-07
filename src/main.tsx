@@ -8,3 +8,7 @@ createRoot(document.getElementById("root")!).render(
     <Library />
   </StrictMode>
 );
+
+const warm = () => void import("./benchmarks/culture/CultureBenchPage.tsx");
+if ("requestIdleCallback" in window) requestIdleCallback(warm);
+else setTimeout(warm, 300);
