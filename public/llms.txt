@@ -10,7 +10,7 @@
 
 Key facts:
 
-- The first release covers 26 model configurations from seven providers in one private domain.
+- The leaderboard covers 45 model configurations from 11 providers (expanded from the initial 26 configurations across seven providers) in one private domain.
 - Mean weighted recall was 60.14% on explicit meanings, 39.28% on two-layer meanings, and 30.52% on meanings with three or more layers.
 - Three model judges from different model families score anonymized answers. A second review admits defensible interpretations that the initial reference set did not have.
 - The score is S = R (0.75 + 0.25 P), where R is weighted recall and P is precision of adjudicated claims.

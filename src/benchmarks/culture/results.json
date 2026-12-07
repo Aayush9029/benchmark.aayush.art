@@ -1,10 +1,66 @@
 {
   "benchmarkVersion": "v1.0-rolling",
-  "updatedAt": "2026-12-07T01:56:02.326Z",
+  "updatedAt": "2026-12-07T07:51:52.381Z",
   "judgeMode": "consensus",
   "evalCount": 1,
   "runsPerModel": 5,
   "models": [
+    {
+      "id": "gemini-4-carbon-high",
+      "name": "Gemini 4 Carbon",
+      "provider": "Google",
+      "thinkingLevel": "high",
+      "score": 65.42,
+      "stdDev": 1.4,
+      "minScore": 63.8,
+      "maxScore": 67.74,
+      "bestRunScore": 67.74,
+      "avgLatencySec": 437.05,
+      "avgCostUsd": 0.5698,
+      "scorePerDollar": 114.81
+    },
+    {
+      "id": "gpt-6.1-sol-high",
+      "name": "GPT-6.1 Sol",
+      "provider": "OpenAI",
+      "thinkingLevel": "high",
+      "score": 61.99,
+      "stdDev": 1.61,
+      "minScore": 59.64,
+      "maxScore": 63.96,
+      "bestRunScore": 63.96,
+      "avgLatencySec": 469.57,
+      "avgCostUsd": 0.1899,
+      "scorePerDollar": 326.38
+    },
+    {
+      "id": "gpt-6-astra-high",
+      "name": "GPT-6 Astra",
+      "provider": "OpenAI",
+      "thinkingLevel": "high",
+      "score": 61.71,
+      "stdDev": 3.23,
+      "minScore": 57.3,
+      "maxScore": 65.77,
+      "bestRunScore": 65.77,
+      "avgLatencySec": 469.91,
+      "avgCostUsd": 0.9878,
+      "scorePerDollar": 62.48
+    },
+    {
+      "id": "gemini-4-argon-high",
+      "name": "Gemini 4 Argon",
+      "provider": "Google",
+      "thinkingLevel": "high",
+      "score": 60.63,
+      "stdDev": 1.86,
+      "minScore": 58.13,
+      "maxScore": 63.09,
+      "bestRunScore": 63.09,
+      "avgLatencySec": 233.68,
+      "avgCostUsd": 0.2976,
+      "scorePerDollar": 203.74
+    },
     {
       "id": "gemini-4-neon-xhigh",
       "name": "Gemini 4 Neon",
@@ -32,6 +88,20 @@
       "avgLatencySec": 3.04,
       "avgCostUsd": 0.8867,
       "scorePerDollar": 66.31
+    },
+    {
+      "id": "gpt-5.6-sol-high",
+      "name": "GPT-5.6 Sol",
+      "provider": "OpenAI",
+      "thinkingLevel": "high",
+      "score": 57.59,
+      "stdDev": 3.88,
+      "minScore": 50.59,
+      "maxScore": 61.67,
+      "bestRunScore": 61.67,
+      "avgLatencySec": 147.97,
+      "avgCostUsd": 0.495,
+      "scorePerDollar": 116.33
     },
     {
       "id": "claude-fable-5.2-low",
@@ -146,6 +216,20 @@
       "scorePerDollar": 273.74
     },
     {
+      "id": "claude-opus-5-high",
+      "name": "Claude Opus 5",
+      "provider": "Anthropic",
+      "thinkingLevel": "high",
+      "score": 54.35,
+      "stdDev": 1.5,
+      "minScore": 52.64,
+      "maxScore": 56.42,
+      "bestRunScore": 56.42,
+      "avgLatencySec": 172.69,
+      "avgCostUsd": 0.3461,
+      "scorePerDollar": 157.04
+    },
+    {
       "id": "gpt-6.2-astra-low",
       "name": "GPT-6.2 Astra",
       "provider": "OpenAI",
@@ -158,6 +242,20 @@
       "avgLatencySec": 3.19,
       "avgCostUsd": 0.2234,
       "scorePerDollar": 239.79
+    },
+    {
+      "id": "nvidia-nemotron-3-ultra-free-high",
+      "name": "Nemotron 3 Ultra",
+      "provider": "NVIDIA",
+      "thinkingLevel": "high",
+      "score": 53.43,
+      "stdDev": 0.53,
+      "minScore": 52.74,
+      "maxScore": 54.02,
+      "bestRunScore": 54.02,
+      "avgLatencySec": 208.58,
+      "avgCostUsd": 0,
+      "scorePerDollar": 0
     },
     {
       "id": "gemini-4-neon-medium",
@@ -186,6 +284,20 @@
       "avgLatencySec": 3.07,
       "avgCostUsd": 0.1186,
       "scorePerDollar": 441.24
+    },
+    {
+      "id": "gpt-6-sol-high",
+      "name": "GPT-6 Sol",
+      "provider": "OpenAI",
+      "thinkingLevel": "high",
+      "score": 50.35,
+      "stdDev": 1.89,
+      "minScore": 48.12,
+      "maxScore": 52.65,
+      "bestRunScore": 52.65,
+      "avgLatencySec": 81.88,
+      "avgCostUsd": 0.0972,
+      "scorePerDollar": 518
     },
     {
       "id": "claude-opus-5.5-xhigh",
@@ -244,6 +356,20 @@
       "scorePerDollar": 209.66
     },
     {
+      "id": "claude-sonnet-5.5-high",
+      "name": "Claude Sonnet 5.5",
+      "provider": "Anthropic",
+      "thinkingLevel": "high",
+      "score": 47.05,
+      "stdDev": 2.66,
+      "minScore": 45.09,
+      "maxScore": 50.81,
+      "bestRunScore": 50.81,
+      "avgLatencySec": 60,
+      "avgCostUsd": 0.0562,
+      "scorePerDollar": 836.91
+    },
+    {
       "id": "gemini-4-neon-low",
       "name": "Gemini 4 Neon",
       "provider": "Google",
@@ -300,6 +426,20 @@
       "scorePerDollar": 195.2
     },
     {
+      "id": "claude-opus-4.8-high",
+      "name": "Claude Opus 4.8",
+      "provider": "Anthropic",
+      "thinkingLevel": "high",
+      "score": 43.62,
+      "stdDev": 2.75,
+      "minScore": 38.65,
+      "maxScore": 46.66,
+      "bestRunScore": 46.66,
+      "avgLatencySec": 71.96,
+      "avgCostUsd": 0.1658,
+      "scorePerDollar": 263.06
+    },
+    {
       "id": "deepseek-v4-pro-high",
       "name": "DeepSeek V4 Pro",
       "provider": "DeepSeek",
@@ -342,6 +482,62 @@
       "scorePerDollar": 369.9
     },
     {
+      "id": "nvidia-nemotron-3.5-super-free-high",
+      "name": "Nemotron 3.5 Super",
+      "provider": "NVIDIA",
+      "thinkingLevel": "high",
+      "score": 37.53,
+      "stdDev": 5.19,
+      "minScore": 33.12,
+      "maxScore": 44.81,
+      "bestRunScore": 44.81,
+      "avgLatencySec": 134.53,
+      "avgCostUsd": 0,
+      "scorePerDollar": 0
+    },
+    {
+      "id": "baidu-ernie-5.5-flash-free-high",
+      "name": "ERNIE 5.5 Flash",
+      "provider": "Baidu",
+      "thinkingLevel": "high",
+      "score": 32.7,
+      "stdDev": 4.06,
+      "minScore": 26.98,
+      "maxScore": 36.03,
+      "bestRunScore": 36.03,
+      "avgLatencySec": 46.04,
+      "avgCostUsd": 0,
+      "scorePerDollar": 0
+    },
+    {
+      "id": "gpt-oss-120b-high",
+      "name": "gpt-oss-120b",
+      "provider": "OpenAI",
+      "thinkingLevel": "high",
+      "score": 23.99,
+      "stdDev": 2.4,
+      "minScore": 20.63,
+      "maxScore": 27.46,
+      "bestRunScore": 27.46,
+      "avgLatencySec": 46.14,
+      "avgCostUsd": 0.008,
+      "scorePerDollar": 2992.65
+    },
+    {
+      "id": "claude-haiku-5.5-high",
+      "name": "Claude Haiku 5.5",
+      "provider": "Anthropic",
+      "thinkingLevel": "high",
+      "score": 19.98,
+      "stdDev": 5.49,
+      "minScore": 16,
+      "maxScore": 27.74,
+      "bestRunScore": 27.74,
+      "avgLatencySec": 15,
+      "avgCostUsd": 0.0012,
+      "scorePerDollar": 16421.02
+    },
+    {
       "id": "qwen3.8-max-prime-xhigh",
       "name": "Qwen 3.8 Max Prime",
       "provider": "Qwen",
@@ -368,6 +564,76 @@
       "avgLatencySec": 298.83,
       "avgCostUsd": 0.2906,
       "scorePerDollar": 63.66
+    },
+    {
+      "id": "local-inkling-2-mini-medium",
+      "name": "Inkling 2 Mini",
+      "provider": "Local",
+      "thinkingLevel": "medium",
+      "score": 13.82,
+      "stdDev": 2.07,
+      "minScore": 11.28,
+      "maxScore": 16.36,
+      "bestRunScore": 16.36,
+      "avgLatencySec": 532.04,
+      "avgCostUsd": 0,
+      "scorePerDollar": 0
+    },
+    {
+      "id": "gpt-6-luna-high",
+      "name": "GPT-6 Luna",
+      "provider": "OpenAI",
+      "thinkingLevel": "high",
+      "score": 13.16,
+      "stdDev": 18.61,
+      "minScore": 0,
+      "maxScore": 39.47,
+      "bestRunScore": 39.47,
+      "avgLatencySec": 10,
+      "avgCostUsd": 0.0008,
+      "scorePerDollar": 15541.21
+    },
+    {
+      "id": "stealth-tinsel-alpha-free-medium",
+      "name": "Tinsel Alpha",
+      "provider": "Stealth",
+      "thinkingLevel": "medium",
+      "score": 7.3,
+      "stdDev": 2.41,
+      "minScore": 5.15,
+      "maxScore": 10.66,
+      "bestRunScore": 10.66,
+      "avgLatencySec": 104.02,
+      "avgCostUsd": 0,
+      "scorePerDollar": 0
+    },
+    {
+      "id": "nvidia-nemotron-3.5-lightning-free-high",
+      "name": "Nemotron 3.5 Lightning",
+      "provider": "NVIDIA",
+      "thinkingLevel": "high",
+      "score": 5.96,
+      "stdDev": 0.51,
+      "minScore": 5.26,
+      "maxScore": 6.48,
+      "bestRunScore": 6.48,
+      "avgLatencySec": 127.58,
+      "avgCostUsd": 0,
+      "scorePerDollar": 0
+    },
+    {
+      "id": "nvidia-nemotron-3-nano-30b-free-high",
+      "name": "Nemotron 3 Nano 30B",
+      "provider": "NVIDIA",
+      "thinkingLevel": "high",
+      "score": 3.53,
+      "stdDev": 0.26,
+      "minScore": 3.19,
+      "maxScore": 3.83,
+      "bestRunScore": 3.83,
+      "avgLatencySec": 99.4,
+      "avgCostUsd": 0,
+      "scorePerDollar": 0
     }
   ]
 }
