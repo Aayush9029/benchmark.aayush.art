@@ -61,7 +61,7 @@ export default function Library() {
                   )}
                 </div>
               </div>
-              <div className="overflow-hidden rounded-2xl outline outline-1 -outline-offset-1 outline-[rgba(17,17,16,0.08)] sm:w-[48%] sm:shrink-0">
+              <div className="overflow-hidden rounded-xl outline outline-1 -outline-offset-1 outline-[rgba(17,17,16,0.08)] sm:w-[48%] sm:shrink-0">
                 <img
                   src={b.image.src}
                   alt={b.image.alt}
