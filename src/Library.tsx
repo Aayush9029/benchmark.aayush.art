@@ -33,14 +33,17 @@ export default function Library() {
           {BENCHMARKS.map((b) => (
             <li
               key={b.slug}
-              className="group relative flex flex-col-reverse overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-[rgba(17,17,16,0.22)] hover:shadow-[0_14px_36px_-18px_rgba(17,17,16,0.35)] active:translate-y-0 active:scale-[0.995] sm:flex-row sm:items-stretch"
+              className="group relative flex flex-col-reverse gap-5 rounded-3xl border border-[var(--border)] bg-[var(--surface)] transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-[rgba(17,17,16,0.22)] hover:shadow-[0_14px_36px_-18px_rgba(17,17,16,0.35)] active:translate-y-0 active:scale-[0.995] p-3 sm:flex-row sm:items-stretch sm:gap-6"
             >
-              <div className="flex flex-1 flex-col justify-between gap-8 p-6 sm:p-7">
-                <h2 className="font-editorial text-[34px] leading-[1.05] tracking-tight sm:text-[40px]">
-                  <a href={`/${b.slug}/`} className="after:absolute after:inset-0 after:content-['']">
-                    {b.name}
-                  </a>
-                </h2>
+              <div className="flex flex-1 flex-col justify-between gap-8 p-3 sm:p-4">
+                <div>
+                  <h2 className="font-editorial text-[34px] leading-[1.05] tracking-tight sm:text-[40px]">
+                    <a href={`/${b.slug}/`} className="after:absolute after:inset-0 after:content-['']">
+                      {b.name}
+                    </a>
+                  </h2>
+                  <p className="mt-2.5 max-w-sm text-[14.5px] leading-relaxed text-[var(--ink-muted)]">{b.summary}</p>
+                </div>
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <p className="font-mono-num text-[11.5px] text-[var(--ink-muted)]">
                     {[b.medium, ...b.facts, formatDate(b.updatedAt)].join(" · ")}
@@ -58,12 +61,13 @@ export default function Library() {
                   )}
                 </div>
               </div>
-              <div className="overflow-hidden sm:w-[46%] sm:shrink-0">
+              <div className="overflow-hidden rounded-2xl outline outline-1 -outline-offset-1 outline-[rgba(17,17,16,0.08)] sm:w-[48%] sm:shrink-0">
                 <img
                   src={b.image.src}
                   alt={b.image.alt}
-                  width={1200}
-                  height={630}
+                  width={960}
+                  height={504}
+                  decoding="async"
                   className="aspect-[1200/630] h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
               </div>
